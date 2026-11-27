@@ -20,9 +20,15 @@ class User(AbstractUser):
     pass
 class Speciality(models.Model):
     name=models.CharField(max_length=50,unique=True)
+    class Meta:
+        verbose_name="Specialité"
+        verbose_name_plural="Specialités"
 class Doctor(User):
     licence_number=models.CharField(max_length=6, unique=True, validators=[MinLengthValidator(6)])
     speclities=models.ManyToManyField(Speciality,related_name='doctors')
+    class Meta:
+            verbose_name="Docteur"
+            verbose_name_plural="Docteurs"
 class Patient(User):
   
     national_id=models.CharField(max_length=8,unique=True, validators=[RegexValidator(  
@@ -32,3 +38,6 @@ class Patient(User):
 )  ])
     phone=models.CharField(null=True, blank=True,max_length=8,unique=True, validators=[phone_validator])
     birth_date=models.DateField(null=True, blank=True, validators=[validate_past_date])
+    class Meta:
+                verbose_name="Patient"
+                verbose_name_plural="Patients"

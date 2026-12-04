@@ -4,7 +4,9 @@ from django.contrib.auth.admin import UserAdmin
 # Register your models here.
 @admin.register(User)
 class CustomUserAdmin(UserAdmin):
-    pass
+       add_fieldsets = UserAdmin.add_fieldsets + (
+        ('Informations personnelles', {'fields': ('first_name', 'last_name', 'email')}),
+    )
 
 @admin.register(Doctor)
 class DoctorAdmin(admin.ModelAdmin):
@@ -20,13 +22,8 @@ class DoctorAdmin(admin.ModelAdmin):
 
 @admin.register(Patient)
 class PatientAdmin(admin.ModelAdmin):
-    list_display = ('last_name', 'first_name', 'national_id', 'phone', 'birth_date')
-    search_fields = ('last_name', 'first_name', 'national_id')
-    ordering = ('last_name',)
-    fieldsets = (
-        ('Compte', {'fields': ('username', 'first_name', 'last_name', 'email')}),
-        ('Patient', {'fields': ('national_id', 'phone', 'birth_date')}),
-    )
+    pass
+    
 
 @admin.register(Speciality)
 class SpecialityAdmin(admin.ModelAdmin):

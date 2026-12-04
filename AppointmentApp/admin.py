@@ -22,18 +22,18 @@ class AppointmentAdmin(admin.ModelAdmin):
     )
     list_per_page = 10
     ordering = ('appointment_date',)
-   # list_filter = ("status", "doctor")
+    list_filter = ("status", "doctor")
     # autocomplete marche avec manytomanyfield, onetone and foreignkey
     autocomplete_fields = ["doctor", "patient"]
-   # search_fields = ["patient__last_name", "patient__national_id", "doctor__last_name", "doctor__license_number"]
+    search_fields = ["patient__last_name", "patient__national_id", "doctor__last_name", "doctor__license_number"]
     #auton_now_add et auto_now sinon je ne peux pas les afficher dans un form => erreur
-   # readonly_fields = ("created_at", "updated_at") 
+    readonly_fields = ("created_at", "updated_at") 
    # actions = [confirm_appointments, cancel_appointments]
-    #fieldsets = (
-    #    ("Participants", {"fields": ("doctor", "patient")}),
-    #    ("Planification", {"fields": ("appointment_date", "duration_minutes", "status")}),
-    #    ("Dossier", {"fields": ("reason", "prescription")}),
-    #    ("Suivi", {"fields": ("created_at", "updated_at")}),
-   #)
+    fieldsets = (
+        ("Participants", {"fields": ("doctor", "patient")}),
+        ("Planification", {"fields": ("appointment_date", "duration_minutes", "status")}),
+        ("Dossier", {"fields": ("reason", "prescription")}),
+        ("Suivi", {"fields": ("created_at", "updated_at")}),
+   )
 
 

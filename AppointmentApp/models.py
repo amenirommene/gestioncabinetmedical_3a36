@@ -38,7 +38,7 @@ class Appointment(models.Model):
 
       def clean(self):
         super().clean()
-        if self.appointment_date and self.appointment_date < timezone.localdate():
+        if self.appointment_date and self.appointment_date < timezone.now():
            raise ValidationError( 
                        "La date de naissance doit être antérieure à la date du jour."  
                    ) 

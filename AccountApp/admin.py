@@ -22,9 +22,13 @@ class DoctorAdmin(admin.ModelAdmin):
 
 @admin.register(Patient)
 class PatientAdmin(admin.ModelAdmin):
-    pass
-    
-
+    list_display = ('national_id', 'last_name', 'first_name')
+    search_fields = ('national_id', 'last_name', 'first_name')
+   # fields = ('username', 'first_name', 'last_name', 'email', 'national_id', 'phone', 'birth_date')
+    fieldsets = (
+        ('Compte', {'fields': ('username', 'first_name', 'last_name', 'email')}),
+        ('Patient', {'fields': ('national_id', 'phone', 'birth_date')}),
+    )
 @admin.register(Speciality)
 class SpecialityAdmin(admin.ModelAdmin):
     list_display = ('name',)

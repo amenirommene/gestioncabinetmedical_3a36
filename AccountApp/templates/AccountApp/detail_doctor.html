@@ -1,1 +1,10 @@
 {{ medecin.username}} - {{ medecin.first_name}} - {{medecin.last_name}}
+<ul>
+    {% for appointment in medecin.appointment_set.all %}
+        <li>{{ appointment.patient.first_name }} {{ appointment.patient.last_name }} - 
+            {{ appointment.appointment_date | date:"d/m/Y H:i" }}
+        </li>
+    {% empty %}
+        <p>No appointments found for this doctor.</p>
+    {% endfor %}
+</ul>

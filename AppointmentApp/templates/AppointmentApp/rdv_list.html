@@ -1,0 +1,60 @@
+
+<div>
+
+  <h1>
+    Rendez-vous :
+    {% if status == 'en-attente' %}En attente
+    {% elif status == 'confirme' %}Confirmés
+    {% elif status == 'annule' %}Annulés
+    {% endif %}
+  </h1>
+
+  <ul>
+    <li>
+      <a class="nav-link {% if status == 'en-attente' %}active{% endif %}"
+         href="{% url 'rdv_par_statut' 'en-attente' %}">En attente</a>
+    </li>
+    <li>
+      <a class="nav-link {% if status == 'confirme' %}active{% endif %}"
+         href="{% url 'rdv_par_statut' 'confirme' %}">Confirmés</a>
+    </li>
+    <li>
+      <a class="nav-link {% if status == 'annule' %}active{% endif %}"
+         href="{% url 'rdv_par_statut' 'annule' %}">Annulés</a>
+    </li>
+  </ul>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Date et heure</th>
+        <th>Médecin</th>
+        <th>Patient</th>
+        <th>Durée</th>
+        <th>Statut</th>
+        <th>Motif</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for a in appointments %}
+        <tr>
+          <td>{{ a.appointment_date|date:"d/m/Y H:i" }}</td>
+          <td>
+            <a href="{% url 'detaildoctor_route' a.doctor.pk %}">
+              {{ a.doctor.get_full_name|default:a.doctor.username }}
+            </a>
+          </td>
+          <td>{{ a.patient.get_full_name|default:a.patient.username }}</td>
+          <td>{{ a.duration_minutes }} min</td>
+          <td>{{ a.get_status_display }}</td>
+          <td>{{ a.reason|truncatechars:40 }}</td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="6">Aucun rendez-vous.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+</div>

@@ -1,4 +1,7 @@
 Hiiiiiiiiiii {{ var1 }} and {{ var2 }}
 {% for d in listdoctors %}
-    <p>{{ d.first_name }} - {{ d.phone }}</p>
+    <p>{{ d.first_name }} - {{ d.phone }}
+         <a href="{% url 'detaildoctor_route' d.id %}">Voir Details</a>
+         <a href="{% url 'detail_doctor_cbv' d.id %}">Voir Details as view</a>
+        </p>
 {% endfor %}
